@@ -170,8 +170,8 @@ pre {
 }
 
 .site-logo img {
-  inline-size: 28px;
-  block-size: 28px;
+  inline-size: 34px;
+  block-size: 34px;
 }
 
 .site-nav {
@@ -327,7 +327,7 @@ pre {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr);
   gap: clamp(1.5rem, 3.5vw, 3rem);
   align-items: center;
 }
@@ -375,7 +375,7 @@ pre {
 
 .hero-owl img {
   inline-size: 100%;
-  max-inline-size: 700px;
+  max-inline-size: 780px;
   border: 0;
   background: transparent;
 }
