@@ -99,9 +99,10 @@
 
         <ul id="site-menu" class="site-menu" popover="auto">
           <li><a href="index.html" aria-current="page">Overview</a></li>
-          <li><a href="#demos">SSH Demos</a></li>
-          <li><a href="#trojan-defense">Trojan Defense</a></li>
-          <li><a href="#why">Comparison</a></li>
+          <li><a href="#native-sweep">01. Sweep</a></li>
+          <li><a href="#repo-trojans">02. Trojans</a></li>
+          <li><a href="#evidence-gate">03. Gate</a></li>
+          <li><a href="#doctor-modules">04. Doctor</a></li>
           <li><a href="#install">Install</a></li>
           <li><a href="hub.html">Hub</a></li>
           <li><a href="https://github.com/recklessfx0/securityaiaudit" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a></li>
@@ -179,67 +180,33 @@
       </div>
     </section>
 
-    <!-- Animated SSH Console Demos (Real audit.py Data) -->
-    <section id="demos" class="section">
+    <!-- 01. Native Sweep -->
+    <section id="native-sweep" class="section">
       <div class="container">
-        <div class="section-head">
-          <h2>Live SSH console runs against the seeded benchmark</h2>
-          <p>Verbatim CLI output from <code>audit.py 2.7.0</code> running locally on <code>security-audit/evals/seeded</code> with zero external binaries.</p>
-        </div>
-
-        <div class="console-tabs" role="tablist" aria-label="SSH console demonstrations">
-          <button
-            class="console-tab"
-            type="button"
-            role="tab"
-            aria-selected="true"
-            data-demo-src="media/ssh-scan.svg"
-            data-demo-title="audit.py scan . --native-only"
-            data-demo-desc="28 files scanned, 40 hits, prompt-injection canary caught, 0 / 12 safe traps triggered."
-            data-demo-alt="SSH console recording of audit.py scan --native-only"
-          >01. Native Sweep</button>
-          <button
-            class="console-tab"
-            type="button"
-            role="tab"
-            aria-selected="false"
-            data-demo-src="media/ssh-trojans.svg"
-            data-demo-title="PolinRider / Contagious Interview Pre-Build Screen"
-            data-demo-desc="Flags conftest.py blockchain dead-drop, jest.config.js column-303 offscreen code, and blocks hostile .git/config programs."
-            data-demo-alt="SSH console recording of PolinRider pre-build repo trojan detection"
-          >02. Repo Trojans</button>
-          <button
-            class="console-tab"
-            type="button"
-            role="tab"
-            aria-selected="false"
-            data-demo-src="media/ssh-validate.svg"
-            data-demo-title="audit.py validate --strict &amp; finish --html"
-            data-demo-desc="Blocks hallucinated file:line citations (exit 1), verifies in-memory fix patches, and renders zero-JS REPORT.html + SARIF 2.1.0."
-            data-demo-alt="SSH console recording of audit.py validate catching a hallucinated finding"
-          >03. Evidence Gate</button>
-          <button
-            class="console-tab"
-            type="button"
-            role="tab"
-            aria-selected="false"
-            data-demo-src="media/ssh-doctor.svg"
-            data-demo-title="audit.py doctor &amp; modules"
-            data-demo-desc="0.73s pre-flight health check (49 modules referenced, MCP server 2.7.0) and stack-scoped checklist dispatch."
-            data-demo-alt="SSH console recording of audit.py doctor and audit.py modules"
-          >04. Doctor &amp; Modules</button>
-        </div>
-
-        <div class="console-stage">
-          <div class="console-caption">
-            <strong id="demo-active-title">audit.py scan . --native-only</strong>
-            <span id="demo-active-desc">28 files scanned, 40 hits, prompt-injection canary caught, 0 / 12 safe traps triggered.</span>
+        <div class="demo-split">
+          <div class="demo-copy">
+            <span class="cell-code">01 / audit.py scan . --native-only</span>
+            <h2>01. Native Sweep</h2>
+            <p>
+              Built-in multi-language sweeps run 100% locally with zero external binaries. Scans dangerous sinks (comment-aware), redacts secrets to first 4 + last 2 characters, catches Trojan Source bidi and prompt-injection canaries, and produces <strong>0 / 12</strong> false positives on safe look-alike traps.
+            </p>
+            <ul class="fact-list">
+              <li><strong>28 files, 40 hits</strong> across PHP, Python, JS/TS, Go, Java/Spring, SQL, and GitHub Actions</li>
+              <li><strong>27 / 32</strong> seeded benchmark vulnerabilities flagged natively + canary</li>
+              <li>External scanners (Semgrep, Gitleaks, Trivy, OSV-Scanner) stay off until explicitly approved</li>
+            </ul>
+            <div class="ssh-box">
+              <div class="ssh-bar">
+                <span>run native sweep</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+              <pre><code>python3 security-audit/tooling/audit.py scan . --native-only</code></pre>
+            </div>
           </div>
           <div class="console-frame">
             <img
-              id="demo-active-img"
               src="media/ssh-scan.svg"
-              alt="SSH console recording of audit.py scan --native-only"
+              alt="SSH console recording of audit.py scan --native-only running across 28 files with 40 hits and 0 false positives on safe traps"
               width="920"
               height="440"
               loading="lazy"
@@ -249,17 +216,37 @@
       </div>
     </section>
 
-    <!-- Pre-Build Repo Trojan Defense -->
-    <section id="trojan-defense" class="section">
+    <!-- 02. Repo Trojans -->
+    <section id="repo-trojans" class="section">
       <div class="container">
-        <div class="section-head">
-          <h2>Pre-build repo trojan defense (PolinRider / Contagious Interview)</h2>
-          <p>
-            Screen unfamiliar clones, take-home interview repos, and forked PRs with <code>audit.py scan --native-only</code> before running <code>npm install</code>, <code>jest</code>, <code>pytest</code>, or clicking "Trust this folder" in VS Code. Executes zero code from the target, including hostile programs in <code>.git/config</code>.
-          </p>
+        <div class="demo-split demo-split-reverse">
+          <div class="demo-copy">
+            <span class="cell-code ember">02 / PolinRider &amp; Contagious Interview Defense</span>
+            <h2>02. Repo Trojans</h2>
+            <p>
+              Screen unfamiliar clones, take-home interview repos, and forked PRs before running <code>npm install</code>, <code>jest</code>, <code>pytest</code>, or clicking "Trust this folder" in VS Code. Executes zero code from the target — including hostile programs hidden in <code>.git/config</code>.
+            </p>
+            <div class="ssh-box">
+              <div class="ssh-bar">
+                <span>pre-build clone screening</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+              <pre><code>python3 security-audit/tooling/audit.py init /path/to/clone --mode triage
+python3 security-audit/tooling/audit.py scan /path/to/clone --native-only</code></pre>
+            </div>
+          </div>
+          <div class="console-frame">
+            <img
+              src="media/ssh-trojans.svg"
+              alt="SSH console recording of PolinRider pre-build repo trojan defense detecting offscreen whitespace code, blockchain dead-drop, and stealth node child process"
+              width="920"
+              height="440"
+              loading="lazy"
+            >
+          </div>
         </div>
 
-        <div class="sharp-grid">
+        <div class="sharp-grid" style="margin-block-start: 1.75rem;">
           <article class="sharp-cell">
             <span class="cell-code ember">supply-chain:offscreen-whitespace-code</span>
             <h3>300+ tabs pushing payloads off-screen</h3>
@@ -281,14 +268,79 @@
             <p>Never invokes target-defined <code>core.fsmonitor</code>, <code>gpg.program</code>, <code>filter.*.clean</code>, or <code>include.path</code>. Signatures are parsed from raw commit headers via <code>git cat-file --batch</code>.</p>
           </article>
         </div>
+      </div>
+    </section>
 
-        <div class="ssh-box" style="margin-block-start: 1.5rem;">
-          <div class="ssh-bar">
-            <span>ssh fx0@sandbox:~/clone — pre-build screening</span>
-            <button class="copy-btn" type="button">Copy</button>
+    <!-- 03. Evidence Gate -->
+    <section id="evidence-gate" class="section">
+      <div class="container">
+        <div class="demo-split">
+          <div class="demo-copy">
+            <span class="cell-code">03 / audit.py validate --strict &amp; finish --html</span>
+            <h2>03. Evidence Gate</h2>
+            <p>
+              Stops AI coding agents from shipping hallucinated vulnerabilities. Every finding in <code>findings.json</code> is checked directly against the real repository on disk before any report is rendered.
+            </p>
+            <ul class="fact-list">
+              <li>Exits <code>1</code> if a cited <code>file:line</code> does not exist or its snippet drifted</li>
+              <li>Verifies unified fix diffs in memory (<code>patches/F-###.patch</code>) and flags overlapping hunks</li>
+              <li>Generates <code>REPORT.md</code>, zero-JS <code>REPORT.html</code> (<code>CSP: default-src 'none'</code>), and <code>findings.sarif</code></li>
+            </ul>
+            <div class="ssh-box">
+              <div class="ssh-bar">
+                <span>validate and render deliverables</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+              <pre><code>python3 security-audit/tooling/audit.py validate . --strict
+python3 security-audit/tooling/audit.py finish . --html</code></pre>
+            </div>
           </div>
-          <pre><code>python3 security-audit/tooling/audit.py init /path/to/clone --mode triage
-python3 security-audit/tooling/audit.py scan /path/to/clone --native-only</code></pre>
+          <div class="console-frame">
+            <img
+              src="media/ssh-validate.svg"
+              alt="SSH console recording of audit.py validate catching a hallucinated finding and then passing with REPORT.md, REPORT.html, and findings.sarif"
+              width="920"
+              height="440"
+              loading="lazy"
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. Doctor & Modules -->
+    <section id="doctor-modules" class="section">
+      <div class="container">
+        <div class="demo-split demo-split-reverse">
+          <div class="demo-copy">
+            <span class="cell-code">04 / audit.py doctor &amp; modules</span>
+            <h2>04. Doctor &amp; Modules</h2>
+            <p>
+              Run a sub-second environment health check before every audit, then let <code>audit.py modules</code> detect your stack and load only the 3–5 matching checklists from <code>modules.json</code> so generic rules never crowd out source code.
+            </p>
+            <ul class="fact-list">
+              <li>Checks Python stdlib, UTF-8, git, 49 pack modules, optional scanners on <code>PATH</code>, and MCP server parity in <strong>0.73s</strong></li>
+              <li>Dispatches matching language, framework, database, and OWASP/ASVS/LLM checklists automatically</li>
+              <li>Drafts new modules for unknown stacks via <code>audit.py learn</code></li>
+            </ul>
+            <div class="ssh-box">
+              <div class="ssh-bar">
+                <span>pre-flight health check &amp; module dispatch</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+              <pre><code>python3 security-audit/tooling/audit.py doctor .
+python3 security-audit/tooling/audit.py modules .</code></pre>
+            </div>
+          </div>
+          <div class="console-frame">
+            <img
+              src="media/ssh-doctor.svg"
+              alt="SSH console recording of audit.py doctor 0.73s health check and audit.py modules stack-scoped dispatch"
+              width="920"
+              height="440"
+              loading="lazy"
+            >
+          </div>
         </div>
       </div>
     </section>

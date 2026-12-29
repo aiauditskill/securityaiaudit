@@ -525,6 +525,73 @@ pre {
   block-size: auto;
 }
 
+/* Split layout for dedicated 01-04 SSH console sections */
+.demo-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr);
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+  align-items: center;
+}
+
+.demo-split > * {
+  min-inline-size: 0;
+}
+
+.demo-split-reverse .demo-copy {
+  order: 2;
+}
+
+.demo-split-reverse .console-frame {
+  order: 1;
+}
+
+@media (max-width: 960px) {
+  .demo-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .demo-split-reverse .demo-copy,
+  .demo-split-reverse .console-frame {
+    order: initial;
+  }
+}
+
+.demo-copy h2 {
+  margin: 0 0 0.75rem;
+}
+
+.demo-copy p {
+  margin: 0 0 1.1rem;
+  color: var(--text-muted);
+}
+
+.fact-list {
+  list-style: none;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.fact-list li {
+  padding-inline-start: 1.1rem;
+  position: relative;
+}
+
+.fact-list li::before {
+  content: "-";
+  position: absolute;
+  inset-inline-start: 0;
+  color: var(--text);
+  font-family: var(--font-mono);
+}
+
+.fact-list strong {
+  color: var(--text);
+}
+
 /* ==========================================================================
    Grid Blocks — Sharp 1px White Hairline Grids
    ========================================================================== */

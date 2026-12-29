@@ -53,25 +53,6 @@ if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
   });
 })();
 
-// Animated SSH Console Switcher
-(() => {
-  const tabs = document.querySelectorAll(".console-tab[data-demo-src]");
-  const img = document.getElementById("demo-active-img");
-  const title = document.getElementById("demo-active-title");
-  const desc = document.getElementById("demo-active-desc");
-  if (!tabs.length || !img || !title || !desc) return;
-
-  tabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      tabs.forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
-      img.src = tab.dataset.demoSrc;
-      img.alt = tab.dataset.demoAlt || tab.dataset.demoTitle || "";
-      title.textContent = tab.dataset.demoTitle || "";
-      desc.textContent = tab.dataset.demoDesc || "";
-    });
-  });
-})();
-
 // Install Method Switcher
 (() => {
   const tabs = document.querySelectorAll(".console-tab[data-install-target]");
