@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const s = localStorage.getItem("color-scheme");
+      if (s === "light" || s === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+    } catch {}
+  </script>
+  <title>Security AI Audit — Evidence-First Security Audit Pack for AI Coding Agents</title>
+  <meta name="description" content="Open-source, local-first security audit pack and Python stdlib toolkit for Claude Code, Cursor, Codex, Gemini CLI, GitHub Copilot, and MCP clients. OWASP Top 10:2025, ASVS 5.0, CWE, CVSS v4, lockfile CVEs, pre-build repo trojan defense, zero-JS HTML & SARIF 2.1.0.">
+  <meta property="og:title" content="Security AI Audit — Evidence-First Security Audit Pack for AI Coding Agents">
+  <meta property="og:description" content="Turn your AI coding agent into a disciplined AppSec reviewer. Zero dependencies, no API keys, no code upload. Includes v2.7.0 PolinRider pre-build trojan & git integrity defense.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://recklessfx0.github.io/securityaiaudit/">
+  <meta property="og:image" content="https://recklessfx0.github.io/securityaiaudit/media/owl-banner.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="media/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="#top" aria-label="Security AI Audit home">
+        <img src="media/logo.png" alt="" width="36" height="36">
+        <span>Security AI Audit</span>
+        <span class="version-pill">v2.7.0</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M2 3.5h12v1.5H2zm0 3.75h12v1.5H2zm0 3.75h12v1.5H2z"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="#why">Why</a></li>
+          <li><a href="#workflow">Workflow</a></li>
+          <li><a href="#trojan-defense">Trojan Defense</a></li>
+          <li><a href="#capabilities">Capabilities</a></li>
+          <li><a href="#install">Install</a></li>
+          <li><a href="#commands">Commands</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li class="menu-github-item"><a href="https://github.com/recklessfx0/securityaiaudit" target="_blank" rel="noopener noreferrer">GitHub Repo &nearr;</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button">
+          <span class="icon-to-light">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <span class="sr-only">Switch to light theme</span>
+          </span>
+          <span class="icon-to-dark">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+            <span class="sr-only">Switch to dark theme</span>
+          </span>
+        </button>
+
+        <a class="btn btn-primary btn-sm header-github-btn" href="https://github.com/recklessfx0/securityaiaudit" target="_blank" rel="noopener noreferrer">
+          GitHub
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section id="top" class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span>v2.7.0 · MIT Open Source · Python 3.8+ Stdlib · Zero API Keys</span>
+            </div>
+            <h1>Evidence-First Security Audits for AI Coding Agents.</h1>
+            <p class="hero-lead">
+              Turn Claude Code, Cursor, Codex, Gemini CLI, GitHub Copilot, or any MCP client into a disciplined application security reviewer — mapped to <strong>OWASP Top 10:2025</strong>, <strong>ASVS 5.0</strong>, <strong>CWE</strong>, and <strong>CVSS v4</strong>, with lockfile CVE checks, pre-build repo trojan defense, and zero-JS HTML + SARIF 2.1.0 reports. No dependencies. No code upload.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#install">Get Started</a>
+              <a class="btn btn-secondary" href="#demos">Watch Live Demos</a>
+              <a class="btn btn-secondary" href="https://github.com/recklessfx0/securityaiaudit/releases/latest" target="_blank" rel="noopener noreferrer">Release v2.7.0</a>
+            </div>
+
+            <div class="hero-terminal" aria-label="Security AI Audit workflow preview">
+              <div class="terminal-bar">
+                <span class="terminal-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span>/security-audit standard</span>
+              </div>
+              <pre><code><span class="t-prompt">You:</span>    /security-audit standard
+<span class="t-accent">Agent:</span>  doctor pre-flight &rarr; detect stack &amp; hotspots &rarr; load matching checklists
+        &rarr; native sweeps (ask before any external tool) &rarr; trace source &rarr; sink
+        &rarr; mandatory Pass B refutation &rarr; record evidence &amp; verified fix patch
+        &rarr; <span class="t-ok">audit.py validate</span> on disk &rarr; REPORT.md + REPORT.html + findings.sarif</code></pre>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="owl-frame">
+              <img
+                src="media/owl-banner.png"
+                alt="Security AI Audit typographic cyber-owl banner formed from OWASP, CVSS, SARIF, CWE, TRACE, VERIFY, and REFUTE security terms"
+                width="1280"
+                height="720"
+                fetchpriority="high"
+              >
+              <div class="owl-caption">
+                <span><strong>Local-First</strong> · Stdlib Python + Checklists</span>
+                <span>OWASP 2025 · ASVS 5.0 · SARIF 2.1.0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="metrics-strip" aria-label="Verified benchmark and toolkit metrics">
+          <div class="metric-card">
+            <div class="metric-value accent">27 / 32</div>
+            <div class="metric-label">Seeded vulns flagged by native sweeps alone (+ canary)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value success">0 / 12</div>
+            <div class="metric-label">False positives on safe look-alike trap files</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">72 / 72</div>
+            <div class="metric-label">Passing toolkit unit tests + pack integrity checks</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">94</div>
+            <div class="metric-label">Optional external scanners catalogued (consent-gated)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value ember">12 + 12</div>
+            <div class="metric-label">Lockfile ecosystems &amp; static database engines</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">0</div>
+            <div class="metric-label">External Python dependencies, API keys, or cloud uploads</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Security AI Audit -->
+    <section id="why" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Why Security AI Audit</p>
+          <h2>Deterministic evidence gates meet AI reasoning.</h2>
+          <p>
+            Plain LLM prompts hallucinate line numbers and skip half the repo. Classic SAST scanners are blind to authorisation, business logic, and LLM agency. Security AI Audit pairs a deterministic Python stdlib CLI (<code>audit.py</code> + <code>audit_lib/</code>) with stack-scoped checklists and an on-disk evidence gate.
+          </p>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="compare-caption" class="table-wrapper">
+          <table class="data-table">
+            <caption id="compare-caption">Comparison: plain LLM prompt vs. traditional SAST vs. Security AI Audit</caption>
+            <thead>
+              <tr>
+                <th scope="col">What actually happens</th>
+                <th scope="col">Plain "review my code" prompt</th>
+                <th scope="col">Traditional SAST scanner</th>
+                <th scope="col" class="col-highlight">Security AI Audit (<code>audit.py</code> + pack)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Hallucinated lines &amp; stale snippets</th>
+                <td data-label="Plain prompt">Frequently cites non-existent lines or misquotes code</td>
+                <td data-label="Traditional SAST">n/a</td>
+                <td data-label="Security AI Audit" class="col-highlight"><strong><code>audit.py validate</code> exits <code>1</code></strong> if cited code does not match the real file on disk</td>
+              </tr>
+              <tr>
+                <th scope="row">Safe look-alikes (false positives)</th>
+                <td data-label="Plain prompt">Often flags parameterised queries or allowlisted proxies</td>
+                <td data-label="Traditional SAST">High noise without tuning</td>
+                <td data-label="Security AI Audit" class="col-highlight">Mandatory <strong>Pass B refutation</strong>; native sweep hits <strong>27 / 32</strong> seeded vulns with <strong>0 / 12</strong> trap hits</td>
+              </tr>
+              <tr>
+                <th scope="row">Authz, business logic &amp; LLM agency</th>
+                <td data-label="Plain prompt">Hit-or-miss</td>
+                <td data-label="Traditional SAST">Rarely</td>
+                <td data-label="Security AI Audit" class="col-highlight"><strong>Per-class checklists</strong> + anti-bias Hunter / Verifier / Critic roles (<code>DELEGATION.md</code>)</td>
+              </tr>
+              <tr>
+                <th scope="row">Silent coverage gaps</th>
+                <td data-label="Plain prompt">Skips files without saying so</td>
+                <td data-label="Traditional SAST">Scans rules only</td>
+                <td data-label="Security AI Audit" class="col-highlight"><strong><code>coverage.json</code></strong> tracks every component (<code>full</code>, <code>skimmed</code>, <code>not-reviewed</code>, <code>out-of-scope</code>)</td>
+              </tr>
+              <tr>
+                <th scope="row">Known CVEs in lockfiles</th>
+                <td data-label="Plain prompt">Guesses from stale training weights</td>
+                <td data-label="Traditional SAST">Separate tool</td>
+                <td data-label="Security AI Audit" class="col-highlight"><strong><code>audit.py deps</code></strong> parses 12 ecosystems offline; consent-gated <strong>OSV + CISA KEV + EPSS + EUVD</strong></td>
+              </tr>
+              <tr>
+                <th scope="row">Fix diffs that actually apply</th>
+                <td data-label="Plain prompt">Prose or broken snippets</td>
+                <td data-label="Traditional SAST">Rare</td>
+                <td data-label="Security AI Audit" class="col-highlight"><strong><code>audit.py patch</code></strong> verifies unified diffs in memory and flags overlapping hunks</td>
+              </tr>
+              <tr>
+                <th scope="row">Context bloat ("god skill")</th>
+                <td data-label="Plain prompt">Generic rules crowd out code</td>
+                <td data-label="Traditional SAST">n/a</td>
+                <td data-label="Security AI Audit" class="col-highlight"><strong><code>audit.py modules</code></strong> detects your stack and loads only the 3–5 matching checklists</td>
+              </tr>
+              <tr>
+                <th scope="row">Prompt injection &amp; repo trojans</th>
+                <td data-label="Plain prompt">Can be hijacked by malicious comments or build hooks</td>
+                <td data-label="Traditional SAST">n/a</td>
+                <td data-label="Security AI Audit" class="col-highlight">Treats repo text as data; flags Trojan Source bidi, PolinRider loaders, &amp; rewritten git commits</td>
+              </tr>
+              <tr>
+                <th scope="row">Deliverables &amp; CI</th>
+                <td data-label="Plain prompt">Chat text</td>
+                <td data-label="Traditional SAST">SARIF</td>
+                <td data-label="Security AI Audit" class="col-highlight"><strong><code>REPORT.md</code></strong>, offline zero-JS <strong><code>REPORT.html</code></strong>, <strong><code>findings.sarif</code></strong>, and <strong><code>action.yml</code></strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works + Interactive Demos -->
+    <section id="workflow" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">How It Works</p>
+          <h2>Six disciplined stages from pre-flight to verified report.</h2>
+          <p>
+            Every audit follows the canonical runbook (<code>security-audit/SKILL.md</code>) and rules of engagement (<code>00-methodology.md</code>), separating discovery from independent refutation.
+          </p>
+        </div>
+
+        <div class="pipeline">
+          <div class="pipe-step">
+            <span class="pipe-num">01 · GATE</span>
+            <h3>Doctor &amp; Detect</h3>
+            <p>Confirm authorisation, run 1-second <code>doctor</code> health check, detect stack, rank hotspots, and load only matching modules.</p>
+          </div>
+          <div class="pipe-step">
+            <span class="pipe-num">02 · SWEEP</span>
+            <h3>Native + Consented Tools</h3>
+            <p>Run 100% local sweeps (sinks, secrets, AI injection, repo trojans, git integrity, offline deps &amp; DB). Ask before any external tool.</p>
+          </div>
+          <div class="pipe-step">
+            <span class="pipe-num">03 · TRACE</span>
+            <h3>Source &rarr; Sink</h3>
+            <p>Trace untrusted input through auth, middleware, and business logic across ranked hotspots and changed PR diffs.</p>
+          </div>
+          <div class="pipe-step">
+            <span class="pipe-num">04 · REFUTE</span>
+            <h3>Mandatory Pass B</h3>
+            <p>Actively try to disprove every candidate. Log false positives with <code>audit.py reject</code> so resumed runs skip them.</p>
+          </div>
+          <div class="pipe-step">
+            <span class="pipe-num">05 · VALIDATE</span>
+            <h3>On-Disk Evidence Gate</h3>
+            <p>Verify every <code>file:line</code>, code snippet, CWE/OWASP/CVSS v4 mapping, patch applicability, and secret redaction.</p>
+          </div>
+          <div class="pipe-step">
+            <span class="pipe-num">06 · FINISH</span>
+            <h3>MD, HTML &amp; SARIF</h3>
+            <p>Render executive <code>REPORT.md</code>, offline zero-JS <code>REPORT.html</code>, <code>findings.sarif</code>, and <code>summary.json</code>.</p>
+          </div>
+        </div>
+
+        <div id="demos" class="demo-shell">
+          <div class="demo-tabs" role="tablist" aria-label="Security AI Audit CLI demonstrations">
+            <button
+              class="demo-tab"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-demo-src="media/demo.gif"
+              data-demo-title="Evidence Gate: Catching LLM Hallucinations"
+              data-demo-desc="audit.py validate exits 1 when a finding cites a non-existent line or mismatched snippet, then generates REPORT.md once verified."
+              data-demo-alt="Demo of audit.py validate catching a hallucinated finding and generating REPORT.md"
+            >Evidence Gate</button>
+            <button
+              class="demo-tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-demo-src="media/demo-detect-scan.gif"
+              data-demo-title="Multi-Language Native Sweep (0 / 12 Trap Hits)"
+              data-demo-desc="audit.py scan --native-only scanning Go, Next.js, Java/Spring, SQL, GitHub Actions, PHP, Python, and JS with redacted secrets and zero false positives on safe traps."
+              data-demo-alt="Demo of audit.py scan --native-only running across the multi-language benchmark"
+            >Native Sweep</button>
+            <button
+              class="demo-tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-demo-src="media/demo-doctor-setup.gif"
+              data-demo-title="1-Second Doctor Health Check &amp; Stack Modules"
+              data-demo-desc="audit.py doctor checks Python, UTF-8, git, pack integrity, scanners on PATH, and MCP parity; audit.py modules selects only the matching checklists."
+              data-demo-alt="Demo of audit.py doctor and audit.py modules"
+            >Doctor &amp; Modules</button>
+            <button
+              class="demo-tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-demo-src="media/demo-deps-db.gif"
+              data-demo-title="Offline Lockfile Inventory &amp; Static DB Audit"
+              data-demo-desc="audit.py deps parses 12 lockfile ecosystems offline before any consented OSV/KEV/EPSS lookup; audit.py db audits schemas, migrations, and queries across 12 engines."
+              data-demo-alt="Demo of audit.py deps and audit.py db"
+            >Deps &amp; DB</button>
+            <button
+              class="demo-tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-demo-src="media/demo-patch-compare.gif"
+              data-demo-title="In-Memory Fix Patches &amp; Baseline Compare"
+              data-demo-desc="audit.py patch verifies unified diffs in memory without touching your working tree; audit.py compare classifies NEW, PERSISTENT, REGRESSED, FIXED, and REFUTED findings."
+              data-demo-alt="Demo of audit.py patch and audit.py compare"
+            >Patch &amp; Compare</button>
+            <button
+              class="demo-tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-demo-src="media/demo-report-html.gif"
+              data-demo-title="Zero-JS REPORT.html &amp; SARIF 2.1.0 Export"
+              data-demo-desc="audit.py finish --html validates evidence and renders REPORT.md, a strict-CSP zero-JS REPORT.html with dark/light CSS toggle, and findings.sarif."
+              data-demo-alt="Demo of audit.py finish --html generating REPORT.md, REPORT.html, and SARIF"
+            >HTML &amp; SARIF</button>
+            <button
+              class="demo-tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-demo-src="media/demo-evals.gif"
+              data-demo-title="Seeded Benchmark Evals &amp; Unit Test Suite"
+              data-demo-desc="check-pack.py verifying 0 pack errors, toolkit unit tests passing, and multi-language seeded benchmark scoring."
+              data-demo-alt="Demo of check-pack.py, unit tests, and seeded benchmark results"
+            >Evals &amp; Tests</button>
+          </div>
+
+          <div class="demo-stage">
+            <div class="demo-stage-header">
+              <h3 id="demo-active-title">Evidence Gate: Catching LLM Hallucinations</h3>
+              <p id="demo-active-desc">audit.py validate exits 1 when a finding cites a non-existent line or mismatched snippet, then generates REPORT.md once verified.</p>
+            </div>
+            <div class="demo-media-box">
+              <img
+                id="demo-active-img"
+                src="media/demo.gif"
+                alt="Demo of audit.py validate catching a hallucinated finding and generating REPORT.md"
+                width="960"
+                height="540"
+                loading="lazy"
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- v2.7.0 Spotlight: Pre-build Repo Trojan Defense -->
+    <section id="trojan-defense" class="section">
+      <div class="container">
+        <div class="spotlight-box">
+          <p class="section-kicker ember">New in v2.7.0 · Supply-Chain Defense</p>
+          <h2>Pre-Build Repo Trojan Defense (PolinRider / Contagious Interview)</h2>
+          <p>
+            Developer-targeted worms like <strong>PolinRider / Contagious Interview (UNC5342)</strong> hide loaders inside take-home assignments, unfamiliar forks, and hijacked PRs — executing the moment you run <code>npm run build</code>, <code>pytest</code>, <code>jest</code>, or click <em>"Trust this folder"</em> in VS Code. Screen any unfamiliar clone with <code>audit.py scan --native-only</code> <strong>before</strong> building or trusting it: it executes <strong>zero</strong> code from the target, including hostile programs hidden in <code>.git/config</code>.
+          </p>
+
+          <div class="spotlight-grid">
+            <article class="threat-card">
+              <span class="threat-tag">offscreen-whitespace-code</span>
+              <h3>300+ Tabs Hiding Code Off-Screen</h3>
+              <p>Detects payloads pushed hundreds of columns off-screen in <code>api.js</code> or <code>jest.config.js</code> so diffs look empty, while ignoring normal formatting and <code>*.min.js</code>.</p>
+            </article>
+            <article class="threat-card">
+              <span class="threat-tag">build &amp; test hook loaders</span>
+              <h3>Auto-Executed Config &amp; Task Hooks</h3>
+              <p>Flags blockchain dead-drops, stealth <code>node -i</code> stdin pipes, detached <code>windowsHide</code> spawns, temp-file Node launchers, and VS Code <code>folderOpen</code> tasks in <code>conftest.py</code>, <code>jest/vite/tailwind/next.config.*</code>, and <code>.vscode/tasks.json</code>.</p>
+            </article>
+            <article class="threat-card">
+              <span class="threat-tag">git-integrity</span>
+              <h3>Amended &amp; Force-Pushed Commits</h3>
+              <p>Detects signature drops, late commit rewrites, commits older than their parent, future author dates, and quiet bootstrap changes in <code>raw/git-integrity.txt</code>.</p>
+            </article>
+            <article class="threat-card">
+              <span class="threat-tag">safe_git() guard</span>
+              <h3>Hostile <code>.git/config</code> RCE Blocked</h3>
+              <p>Refuses to invoke target-defined <code>core.fsmonitor</code>, <code>gpg.program</code>, <code>filter.*.clean</code>, or <code>include.path</code>. Signatures are read from raw commit headers via <code>git cat-file --batch</code>.</p>
+            </article>
+          </div>
+
+          <div class="code-block">
+            <div class="code-block-header">
+              <span>Screen an unfamiliar clone BEFORE npm install / build / pytest</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><code>python3 security-audit/tooling/audit.py init /path/to/clone --mode triage
+python3 security-audit/tooling/audit.py scan /path/to/clone --native-only
+# Inspect raw/grep-supply-chain-trojans.txt, raw/git-integrity.txt, and raw/grep-ai-injection.txt</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Capabilities -->
+    <section id="capabilities" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Key Capabilities</p>
+          <h2>Built for real codebases, CI pipelines, and resumable agent sessions.</h2>
+          <p>Everything runs locally on Python 3.8+ standard library with strict consent gates and machine-readable artifacts.</p>
+        </div>
+
+        <div class="card-grid">
+          <article class="card">
+            <span class="card-badge">validate</span>
+            <h3>On-Disk Evidence Gate</h3>
+            <p>Every finding requires a real <code>file:line</code>, captured snippet, source&rarr;sink trace, preconditions, impact, Pass B refutation, CWE/OWASP/CVSS v4, and fix. Fails if code moved or leaks an unredacted secret.</p>
+          </article>
+
+          <article class="card">
+            <span class="card-badge">DELEGATION.md</span>
+            <h3>Anti-Bias Role Separation</h3>
+            <p>Separates <strong>Hunter</strong>, <strong>Independent Verifier</strong>, and <strong>Coverage Critic</strong> roles; <code>audit.py reject</code> persists disproved candidates; <code>audit.py spotcheck</code> samples findings before finalising.</p>
+          </article>
+
+          <article class="card">
+            <span class="card-badge">deps + db</span>
+            <h3>12 Ecosystems &amp; 12 DB Engines</h3>
+            <p>Offline lockfile inventory across npm, yarn, pnpm, Composer, PyPI, Go, Cargo, RubyGems, NuGet, and Pub; consent-gated OSV + CISA KEV (P0) + EPSS + EUVD; static SQL &amp; migration audits across 12 engines.</p>
+          </article>
+
+          <article class="card">
+            <span class="card-badge">patch + compare</span>
+            <h3>Verified Patches &amp; Baseline Diffs</h3>
+            <p>Verify unified fix diffs in memory without mutating your tree (flagging overlapping hunks), and compare follow-up audits as <code>NEW</code>, <code>PERSISTENT</code>, <code>REGRESSED</code>, <code>FIXED</code>, or <code>REFUTED</code>.</p>
+          </article>
+
+          <article class="card">
+            <span class="card-badge">probe</span>
+            <h3>Consent-Gated Live Probe</h3>
+            <p>Owner-authorised read-only TLS &amp; HTTP header checks (HSTS, CSP, framing, nosniff, CORS reflection, cookie flags). Zero payloads; link-local and cloud metadata SSRF hosts refused by default.</p>
+          </article>
+
+          <article class="card">
+            <span class="card-badge">HTML + SARIF + CI</span>
+            <h3>Zero-JS Reports &amp; GitHub Action</h3>
+            <p>Exports <code>REPORT.md</code>, offline zero-JS <code>REPORT.html</code> (<code>CSP: default-src 'none'</code>, dark/light CSS toggle, print styles), <code>findings.sarif</code> for GitHub Code Scanning, and composite <code>action.yml</code>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Installation & Agent Setup -->
+    <section id="install" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Installation &amp; Setup</p>
+          <h2>Up and running in under a minute.</h2>
+          <p>Requires Python 3.8+ (stdlib only) and any AI coding agent. No <code>pip install</code>, no API key, no account.</p>
+        </div>
+
+        <div class="install-tabs" role="tablist" aria-label="Installation methods">
+          <button class="demo-tab" type="button" role="tab" aria-selected="true" data-install-target="install-posix">Linux / macOS</button>
+          <button class="demo-tab" type="button" role="tab" aria-selected="false" data-install-target="install-win">Windows (PowerShell)</button>
+          <button class="demo-tab" type="button" role="tab" aria-selected="false" data-install-target="install-skills">skills CLI (npx)</button>
+          <button class="demo-tab" type="button" role="tab" aria-selected="false" data-install-target="install-ci">GitHub Actions CI</button>
+        </div>
+
+        <div id="install-posix" class="install-panel">
+          <div class="code-block">
+            <div class="code-block-header">
+              <span>Project install (or add --global for ~/.claude/)</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><code>git clone https://github.com/recklessfx0/securityaiaudit.git
+cd securityaiaudit
+./INSTALL.sh /path/to/your/project</code></pre>
+          </div>
+        </div>
+
+        <div id="install-win" class="install-panel" hidden>
+          <div class="code-block">
+            <div class="code-block-header">
+              <span>Windows PowerShell (no Bash required; use -Global for global install)</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><code>git clone https://github.com/recklessfx0/securityaiaudit.git
+cd securityaiaudit
+.\INSTALL.ps1 C:\path\to\your\project</code></pre>
+          </div>
+        </div>
+
+        <div id="install-skills" class="install-panel" hidden>
+          <div class="code-block">
+            <div class="code-block-header">
+              <span>One-liner for Claude Code, Codex, Cursor, Gemini CLI, etc.</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><code>npx skills add recklessfx0/securityaiaudit</code></pre>
+          </div>
+        </div>
+
+        <div id="install-ci" class="install-panel" hidden>
+          <div class="code-block">
+            <div class="code-block-header">
+              <span>.github/workflows/security-audit.yml (composite action.yml)</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><code>- name: Run Security AI Audit
+  uses: recklessfx0/securityaiaudit@v2.7.0
+  with:
+    path: .</code></pre>
+          </div>
+        </div>
+
+        <div style="margin-block-start: 1.75rem;" tabindex="0" role="region" aria-labelledby="agents-caption" class="table-wrapper">
+          <table class="data-table">
+            <caption id="agents-caption">Supported AI coding agents and MCP clients</caption>
+            <thead>
+              <tr>
+                <th scope="col">Agent / Client</th>
+                <th scope="col">Integration</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Claude Code</th>
+                <td data-label="Integration">Automatic via installer (skill + <code>/security-audit</code> slash command)</td>
+              </tr>
+              <tr>
+                <th scope="row">OpenAI Codex</th>
+                <td data-label="Integration">Reads root <code>AGENTS.md</code> automatically</td>
+              </tr>
+              <tr>
+                <th scope="row">Cursor</th>
+                <td data-label="Integration">Copy <code>integrations/cursor/security-audit.mdc</code> &rarr; <code>.cursor/rules/</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Gemini CLI</th>
+                <td data-label="Integration">Copy <code>integrations/gemini/GEMINI.md</code> &rarr; <code>GEMINI.md</code></td>
+              </tr>
+              <tr>
+                <th scope="row">GitHub Copilot</th>
+                <td data-label="Integration">Copy <code>integrations/copilot/copilot-instructions.md</code> &rarr; <code>.github/copilot-instructions.md</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Any MCP Client</th>
+                <td data-label="Integration">Stdlib-only <code>integrations/mcp/audit_mcp.py</code> over <code>stdio</code> (Claude Desktop/Code, Cursor, VS Code, Windsurf, OpenCode) with MCP elicitation consent</td>
+              </tr>
+              <tr>
+                <th scope="row">OpenCode / Kilo / Generic</th>
+                <td data-label="Integration">Point the agent at <code>AGENTS.md</code> and <code>security-audit/SKILL.md</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Command Reference & Modes -->
+    <section id="commands" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">CLI &amp; Audit Modes</p>
+          <h2>Command Reference</h2>
+          <p>Run via <code>python3 security-audit/tooling/audit.py &lt;cmd&gt;</code> (or <code>security-audit\tooling\audit.cmd</code> on Windows).</p>
+        </div>
+
+        <div class="filter-bar">
+          <label class="sr-only" for="cmd-search">Filter commands</label>
+          <input id="cmd-search" class="search-input" type="search" placeholder="Filter commands (e.g. scan, deps, validate, patch)...">
+          <span id="cmd-count" class="filter-count">24 / 24 commands</span>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="cmd-caption" class="table-wrapper">
+          <table id="cmd-table" class="data-table">
+            <caption id="cmd-caption">audit.py command reference</caption>
+            <thead>
+              <tr>
+                <th scope="col">Command</th>
+                <th scope="col">What it does</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row"><code>doctor [target]</code></th><td data-label="Description">1-second health check: Python, UTF-8, git, pack integrity, scanners on PATH, MCP server, target state (<code>--json</code>).</td></tr>
+              <tr><th scope="row"><code>modules &lt;target&gt;</code></th><td data-label="Description">Detect stack &amp; features; print exact checklists to load, with reasons (<code>--json</code>).</td></tr>
+              <tr><th scope="row"><code>init &lt;target&gt; --mode &lt;mode&gt;</code></th><td data-label="Description">Create report skeleton (<code>findings.json</code>, <code>coverage.json</code>, <code>questions.md</code>, <code>raw/</code>); preserves existing work unless <code>--force</code>.</td></tr>
+              <tr><th scope="row"><code>detect &lt;target&gt; --write</code></th><td data-label="Description">Write <code>inventory.json</code> / <code>.md</code>: routes, entry points, ranked hotspots, risky files, trust boundaries.</td></tr>
+              <tr><th scope="row"><code>scan &lt;target&gt; --native-only</code></th><td data-label="Description">Built-in sweeps only: comment-aware sinks, redacted secrets, authz hints, AI injection, repo trojans, commit integrity.</td></tr>
+              <tr><th scope="row"><code>scan &lt;target&gt; --plan</code></th><td data-label="Description">Show applicable optional tools + <code>playbook.json</code> next-step hints; runs nothing.</td></tr>
+              <tr><th scope="row"><code>scan &lt;target&gt; --run --tools &lt;ids&gt;</code></th><td data-label="Description">Run owner-approved tools with timeouts (<code>--tool-timeout</code>), failure classification, and 24 h cache.</td></tr>
+              <tr><th scope="row"><code>tools [--installed]</code></th><td data-label="Description">Show the 94-tool cross-platform catalogue (<code>--json</code>, <code>--markdown</code>, <code>--consent</code>).</td></tr>
+              <tr><th scope="row"><code>deps &lt;target&gt; [--online]</code></th><td data-label="Description">Offline lockfile inventory (12 ecosystems); with consent queries OSV + CISA KEV + EPSS (<code>--euvd</code>, <code>--prod-only</code>).</td></tr>
+              <tr><th scope="row"><code>db &lt;target&gt;</code></th><td data-label="Description">Static database audit: schema, migrations, queries, caching, config (12 engines).</td></tr>
+              <tr><th scope="row"><code>probe &lt;target&gt; --authorized-url &lt;url&gt; --yes</code></th><td data-label="Description">Owner-authorised read-only TLS + HTTP header probe; no payloads; blocks metadata/link-local SSRF.</td></tr>
+              <tr><th scope="row"><code>coverage &lt;target&gt; [--set &lt;path&gt; --status …]</code></th><td data-label="Description">Show or update <code>coverage.json</code> &rarr; <code>coverage.md</code> (<code>--reason</code> required for gaps).</td></tr>
+              <tr><th scope="row"><code>new-finding &lt;target&gt; …</code></th><td data-label="Description">Append one finding (auto-captures cited code; supports <code>--validation-plan</code> and <code>--patch</code>).</td></tr>
+              <tr><th scope="row"><code>reject &lt;target&gt; [--list | --candidate …]</code></th><td data-label="Description">Record or list Pass B disproved candidates so resumed audits skip known false positives.</td></tr>
+              <tr><th scope="row"><code>patch &lt;target&gt; [--finding F-### --file fix.diff]</code></th><td data-label="Description">Attach &amp; verify a fix diff in memory (<code>patches/F-###.patch</code>), flagging overlapping hunks.</td></tr>
+              <tr><th scope="row"><code>compare &lt;target&gt; --baseline &lt;prev&gt; [--carry-over]</code></th><td data-label="Description">Classify findings as <code>NEW</code> / <code>PERSISTENT</code> / <code>REGRESSED</code> / <code>FIXED</code> / <code>MISSING</code> / <code>REFUTED</code>.</td></tr>
+              <tr><th scope="row"><code>spotcheck &lt;target&gt; [--record F-### --result …]</code></th><td data-label="Description">Pre-final semantic spot-check sampling P0/P1 + next findings (<code>SPOT-CHECK.md</code>).</td></tr>
+              <tr><th scope="row"><code>validate &lt;target&gt; [--strict]</code></th><td data-label="Description">Evidence gate: schema, <code>file:line</code>, snippet anchor, trace refs, CWE/OWASP/CVSS, patches, coverage, secrets.</td></tr>
+              <tr><th scope="row"><code>render &lt;target&gt; [--html]</code></th><td data-label="Description">Render <code>REPORT.md</code>, <code>findings/F-###.md</code>, <code>NEEDS-VALIDATION.md</code>, <code>coverage.md</code>, <code>findings.sarif</code>, and <code>REPORT.html</code>.</td></tr>
+              <tr><th scope="row"><code>finish &lt;target&gt; [--html]</code></th><td data-label="Description">Validate + learn + render + <code>summary.json</code> (<code>--html</code> adds zero-JS <code>REPORT.html</code>).</td></tr>
+              <tr><th scope="row"><code>diff &lt;target&gt; --base &lt;ref&gt;</code></th><td data-label="Description">Scope to a PR or commit range and list likely callers.</td></tr>
+              <tr><th scope="row"><code>status &lt;target&gt; [--json]</code></th><td data-label="Description">Print audit progress, hotspots, and the exact next command.</td></tr>
+              <tr><th scope="row"><code>learn &lt;target&gt; --from-report</code></th><td data-label="Description">Turn unknown stacks and reviewer feedback into proposals and draft modules.</td></tr>
+              <tr><th scope="row"><code>selftest</code></th><td data-label="Description">Run the bundled 72-test suite (<code>test_audit.py</code>).</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="modes-grid" aria-label="Audit modes">
+          <div class="mode-card">
+            <code>triage</code>
+            <p>Fast first look: secrets, dependencies, entry points, high-signal sinks, and one-page top risks.</p>
+          </div>
+          <div class="mode-card">
+            <code>standard</code>
+            <p>Default full methodology on risk-ranked hotspots plus stack-aware owner intake (<code>questions.md</code>).</p>
+          </div>
+          <div class="mode-card">
+            <code>deep</code>
+            <p>Pre-release or regulated systems: full coverage ledger, STRIDE threat model, attack chaining, and CI/CD.</p>
+          </div>
+          <div class="mode-card">
+            <code>diff</code>
+            <p>Pull requests and commit ranges: changed files, callers, and surrounding authz/middleware.</p>
+          </div>
+          <div class="mode-card">
+            <code>llm</code>
+            <p>Chatbots, RAG, and tool-calling agents: OWASP LLM01–10, Agentic ASI01–10, and MITRE ATLAS.</p>
+          </div>
+          <div class="mode-card">
+            <code>config</code>
+            <p>Servers and infrastructure: web server, TLS, headers, containers, cloud, and deployment hardening.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stacks, Standards & Privacy -->
+    <section id="stacks" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Coverage &amp; Privacy</p>
+          <h2>Supported stacks, standards, and zero-upload guarantees.</h2>
+          <p>Unrecognised stacks still receive cross-cutting checklists, and <code>audit.py learn</code> drafts a dedicated module for them.</p>
+        </div>
+
+        <div class="stack-groups">
+          <div class="stack-group">
+            <h3>Languages (12)</h3>
+            <ul class="chip-list">
+              <li>PHP</li><li>Python</li><li>JS / TS</li><li>Java / Kotlin</li>
+              <li>C# / .NET</li><li>Go</li><li>Ruby / Rails</li><li>Rust</li>
+              <li>C / C++</li><li>Shell / Bash</li><li>SQL</li><li>EnforceScript</li>
+            </ul>
+          </div>
+          <div class="stack-group">
+            <h3>Frameworks (8)</h3>
+            <ul class="chip-list">
+              <li>Laravel</li><li>WordPress / Woo</li><li>Custom PHP MVC</li>
+              <li>Django / Flask / FastAPI</li><li>Next.js / Express / Node</li>
+              <li>Spring Boot</li><li>Discord Bots</li><li>Question2Answer</li>
+            </ul>
+          </div>
+          <div class="stack-group">
+            <h3>Databases (12)</h3>
+            <ul class="chip-list">
+              <li>PostgreSQL</li><li>MySQL / MariaDB</li><li>SQLite</li><li>SQL Server</li>
+              <li>Oracle</li><li>MongoDB</li><li>Redis / Valkey</li><li>Elasticsearch</li>
+              <li>Cassandra / Scylla</li><li>DynamoDB</li><li>ClickHouse</li><li>Neo4j</li>
+            </ul>
+          </div>
+          <div class="stack-group">
+            <h3>Standards Mapped</h3>
+            <ul class="chip-list">
+              <li>OWASP Top 10:2025</li><li>ASVS 5.0</li><li>API Top 10:2023</li>
+              <li>LLM 2025 &amp; Agentic 2026</li><li>MITRE CWE &amp; ATLAS</li>
+              <li>CVSS v4.0</li><li>CISA KEV &amp; EPSS</li><li>ENISA EUVD</li>
+              <li>SLSA &amp; OpenSSF</li><li>NIS2 / CRA / PCI 4.0.1</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="margin-block-start: 2rem;" tabindex="0" role="region" aria-labelledby="privacy-caption" class="table-wrapper">
+          <table class="data-table">
+            <caption id="privacy-caption">Privacy model: what leaves your machine</caption>
+            <thead>
+              <tr>
+                <th scope="col">Action</th>
+                <th scope="col">Network</th>
+                <th scope="col">What is sent</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>doctor</code>, <code>modules</code>, <code>init</code>, <code>detect</code>, <code>scan --native-only</code>, <code>deps</code>, <code>db</code>, <code>validate</code>, <code>finish</code></th>
+                <td data-label="Network"><strong>None</strong></td>
+                <td data-label="What is sent"><strong>Nothing</strong> — 100% local execution</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>deps --online</code> <em>(asks first)</em></th>
+                <td data-label="Network"><code>api.osv.dev</code>, <code>api.first.org</code>, <code>cisa.gov</code> (+ optional ENISA EUVD)</td>
+                <td data-label="What is sent">Public package names + versions and CVE IDs only (private/git/path packages never sent)</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>probe --authorized-url --yes</code> <em>(asks first)</em></th>
+                <td data-label="Network">Only the owner-authorised URL</td>
+                <td data-label="What is sent">TLS handshake + single read-only GET (no payloads; cookie values dropped; metadata/link-local refused)</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>scan --run --tools …</code> <em>(asks first)</em></th>
+                <td data-label="Network">Depends on tool</td>
+                <td data-label="What is sent">Declared per tool via the <code>network</code> flag in <code>tools.json</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">FAQ</p>
+          <h2>Frequently Asked Questions</h2>
+          <p>Key details on licensing, privacy, hallucination prevention, and CI usage.</p>
+        </div>
+
+        <section class="accordion" aria-label="Frequently Asked Questions">
+          <details>
+            <summary>Is Security AI Audit free?</summary>
+            <div class="faq-body">
+              <p>Yes — MIT licensed. There are no subscriptions, API keys, or paid tiers; you only use the AI coding agent you already have.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Does it upload my source code?</summary>
+            <div class="faq-body">
+              <p>No. Everything runs locally and sends nothing by default. Optional <code>deps --online</code> sends only public package names, versions, and CVE IDs after explicit approval.</p>
+            </div>
+          </details>
+          <details>
+            <summary>How is this different from Semgrep, CodeQL, Snyk, or SonarQube?</summary>
+            <div class="faq-body">
+              <p>Those are deterministic rule/query analysers. Security AI Audit is a methodology plus deterministic evidence gate for an AI reviewer that reasons about authorisation, business logic, and AI/LLM features — and can orchestrate those scanners with your consent, treating their output as hypotheses to verify.</p>
+            </div>
+          </details>
+          <details>
+            <summary>How do I stop the AI from hallucinating vulnerabilities?</summary>
+            <div class="faq-body">
+              <p><code>audit.py validate</code> enforces real <code>file:line</code> references whose snippet matches the actual file on disk, mandatory Pass B refutation, and <code>evals/score.py</code> measures invented locations on the seeded benchmark.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Does it work on Windows and in GitHub Actions CI?</summary>
+            <div class="faq-body">
+              <p>Yes. Everything is Python 3.8+ stdlib with a native PowerShell installer (<code>INSTALL.ps1</code>), <code>audit.cmd</code> launcher, and a composite GitHub Action (<code>action.yml</code>) that uploads SARIF 2.1.0 to GitHub Code Scanning.</p>
+            </div>
+          </details>
+        </section>
+
+        <div class="disclaimer-banner" role="note">
+          <strong>Authorisation &amp; Disclaimer:</strong> Only audit systems you own or are explicitly authorised to test. Security AI Audit is an AI-assisted review aid — not a penetration test, compliance certification, or legal advice. Always verify findings before acting on them.
+          <a href="https://github.com/recklessfx0/securityaiaudit/blob/main/DISCLAIMER.md" target="_blank" rel="noopener noreferrer">Read full disclaimer</a>.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>Security AI Audit</strong> · MIT License &copy; 2026 recklessfx0 &amp; contributors
+      </div>
+      <ul class="footer-links">
+        <li><a href="https://github.com/recklessfx0/securityaiaudit" target="_blank" rel="noopener noreferrer">Repository</a></li>
+        <li><a href="https://github.com/recklessfx0/securityaiaudit/blob/main/security-audit/SKILL.md" target="_blank" rel="noopener noreferrer">Runbook (SKILL.md)</a></li>
+        <li><a href="https://github.com/recklessfx0/securityaiaudit/blob/main/security-audit/00-methodology.md" target="_blank" rel="noopener noreferrer">Methodology</a></li>
+        <li><a href="https://github.com/recklessfx0/securityaiaudit/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security Policy</a></li>
+        <li><a href="https://github.com/recklessfx0/securityaiaudit/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contributing</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
