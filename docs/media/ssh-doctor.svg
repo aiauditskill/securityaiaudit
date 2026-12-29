@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" width="920" height="440" role="img" aria-label="SSH console recording of audit.py doctor 0.73s health check and audit.py modules stack-scoped dispatch">
+  <style>
+    .bg { fill: #000000; }
+    .bar { fill: #0a0a0a; }
+    .dim-line { stroke: rgba(255,255,255,0.28); stroke-width: 1; }
+    text { font-family: "JetBrains Mono", "Cascadia Mono", Consolas, Menlo, monospace; font-size: 13px; }
+    .hdr { fill: #a3a3a3; font-size: 12px; }
+    .prompt { fill: #ffffff; font-weight: 700; }
+    .cmd { fill: #e5e5e5; }
+    .ok { fill: #4ade80; font-weight: 700; }
+    .cyan { fill: #38bdf8; }
+    .muted { fill: #737373; }
+    .txt { fill: #d4d4d4; }
+
+    .r1 { opacity: 0; animation: show 10s steps(1) infinite; animation-delay: 0.2s; }
+    .r2 { opacity: 0; animation: show 10s steps(1) infinite; animation-delay: 0.9s; }
+    .r3 { opacity: 0; animation: show 10s steps(1) infinite; animation-delay: 1.6s; }
+    .r4 { opacity: 0; animation: show 10s steps(1) infinite; animation-delay: 2.3s; }
+    .r5 { opacity: 0; animation: show 10s steps(1) infinite; animation-delay: 3.1s; }
+    .r6 { opacity: 0; animation: show 10s steps(1) infinite; animation-delay: 4.1s; }
+    .r7 { opacity: 0; animation: show 10s steps(1) infinite; animation-delay: 5.0s; }
+    .r8 { opacity: 0; animation: show 10s steps(1) infinite; animation-delay: 6.0s; }
+    .cursor { animation: blink 1s steps(1) infinite; }
+
+    @keyframes show {
+      0%, 94% { opacity: 1; }
+      95%, 100% { opacity: 0; }
+    }
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .r1,.r2,.r3,.r4,.r5,.r6,.r7,.r8 { opacity: 1; animation: none; }
+      .cursor { animation: none; }
+    }
+  </style>
+
+  <rect class="bg" x="0.5" y="0.5" width="919" height="439" stroke="#ffffff" stroke-width="1"/>
+  <rect class="bar" x="1" y="1" width="918" height="32"/>
+  <line class="dim-line" x1="1" y1="33.5" x2="919" y2="33.5"/>
+  <text class="hdr" x="16" y="21">SSH  fx0@audit-box:~/securityaiaudit  [pts/3]  PRE-FLIGHT</text>
+  <text class="hdr" x="780" y="21">Ready (0.73s)</text>
+
+  <g class="r1">
+    <text x="16" y="62"><tspan class="prompt">fx0@audit-box:~/securityaiaudit$</tspan> <tspan class="cmd">python3 security-audit/tooling/audit.py doctor .</tspan></text>
+  </g>
+  <g class="r2">
+    <text x="16" y="90"><tspan class="ok">  OK  </tspan> <tspan class="txt">python    Python 3.13.3 (stdlib only, 0 external packages)</tspan></text>
+    <text x="16" y="110"><tspan class="ok">  OK  </tspan> <tspan class="txt">encoding  stdout encoding utf-8</tspan></text>
+  </g>
+  <g class="r3">
+    <text x="16" y="130"><tspan class="ok">  OK  </tspan> <tspan class="txt">git       git version 2.45.1</tspan></text>
+    <text x="16" y="150"><tspan class="ok">  OK  </tspan> <tspan class="txt">pack      security-audit (audit.py 2.7.0, 49 modules referenced)</tspan></text>
+  </g>
+  <g class="r4">
+    <text x="16" y="170"><tspan class="cyan">  INFO</tspan> <tspan class="txt">scanners  6 of 89 optional scanners on PATH (consent-gated)</tspan></text>
+    <text x="16" y="190"><tspan class="ok">  OK  </tspan> <tspan class="txt">mcp       integrations/mcp/audit_mcp.py compiles (server 2.7.0)</tspan></text>
+  </g>
+  <g class="r5">
+    <text x="16" y="216"><tspan class="ok">Ready (0.73s)</tspan></text>
+  </g>
+  <g class="r6">
+    <text x="16" y="254"><tspan class="prompt">fx0@audit-box:~/securityaiaudit$</tspan> <tspan class="cmd">python3 security-audit/tooling/audit.py modules evals/seeded</tspan></text>
+  </g>
+  <g class="r7">
+    <text x="16" y="282"><tspan class="cyan">Languages:</tspan> <tspan class="txt">PHP, JavaScript / TypeScript, Python, Java / Kotlin, Go, SQL</tspan></text>
+    <text x="16" y="304"><tspan class="txt">  -&gt; 00-methodology.md  01-recon-inventory.md  03-owasp-top10-2025.md  04-asvs5-checklist.md</tspan></text>
+    <text x="16" y="326"><tspan class="txt">  -&gt; 06-authn-authz-session.md  07-injection-and-input.md  08-crypto-secrets.md  11-llm-ai-agents.md</tspan></text>
+    <text x="16" y="348"><tspan class="muted">  (loads only matching checklists — zero context bloat)</tspan></text>
+  </g>
+  <g class="r8">
+    <text x="16" y="392"><tspan class="prompt">fx0@audit-box:~/securityaiaudit$</tspan> </text>
+    <rect class="cursor" x="282" y="380" width="8" height="15" fill="#ffffff"/>
+  </g>
+</svg>

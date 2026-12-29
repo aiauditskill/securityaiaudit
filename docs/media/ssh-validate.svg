@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" width="920" height="440" role="img" aria-label="SSH console recording of audit.py validate catching a hallucinated finding and then passing with REPORT.md, REPORT.html, and findings.sarif">
+  <style>
+    .bg { fill: #000000; }
+    .bar { fill: #0a0a0a; }
+    .dim-line { stroke: rgba(255,255,255,0.28); stroke-width: 1; }
+    text { font-family: "JetBrains Mono", "Cascadia Mono", Consolas, Menlo, monospace; font-size: 13px; }
+    .hdr { fill: #a3a3a3; font-size: 12px; }
+    .prompt { fill: #ffffff; font-weight: 700; }
+    .cmd { fill: #e5e5e5; }
+    .ok { fill: #4ade80; }
+    .red { fill: #ef4444; font-weight: 700; }
+    .cyan { fill: #38bdf8; }
+    .muted { fill: #737373; }
+    .txt { fill: #d4d4d4; }
+
+    .r1 { opacity: 0; animation: show 10s steps(1) infinite; animation-delay: 0.2s; }
+    .r2 { opacity: 0; animation: show 10s steps(1) infinite; animation-delay: 1.1s; }
+    .r3 { opacity: 0; animation: show 10s steps(1) infinite; animation-delay: 1.9s; }
+    .r4 { opacity: 0; animation: show 10s steps(1) infinite; animation-delay: 2.8s; }
+    .r5 { opacity: 0; animation: show 10s steps(1) infinite; animation-delay: 3.9s; }
+    .r6 { opacity: 0; animation: show 10s steps(1) infinite; animation-delay: 4.8s; }
+    .r7 { opacity: 0; animation: show 10s steps(1) infinite; animation-delay: 5.8s; }
+    .r8 { opacity: 0; animation: show 10s steps(1) infinite; animation-delay: 6.6s; }
+    .cursor { animation: blink 1s steps(1) infinite; }
+
+    @keyframes show {
+      0%, 94% { opacity: 1; }
+      95%, 100% { opacity: 0; }
+    }
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .r1,.r2,.r3,.r4,.r5,.r6,.r7,.r8 { opacity: 1; animation: none; }
+      .cursor { animation: none; }
+    }
+  </style>
+
+  <rect class="bg" x="0.5" y="0.5" width="919" height="439" stroke="#ffffff" stroke-width="1"/>
+  <rect class="bar" x="1" y="1" width="918" height="32"/>
+  <line class="dim-line" x1="1" y1="33.5" x2="919" y2="33.5"/>
+  <text class="hdr" x="16" y="21">SSH  fx0@audit-box:~/app  [pts/2]  EVIDENCE GATE</text>
+  <text class="hdr" x="780" y="21">validate --strict</text>
+
+  <g class="r1">
+    <text x="16" y="62"><tspan class="prompt">fx0@audit-box:~/app$</tspan> <tspan class="cmd">python3 audit.py validate . --strict</tspan></text>
+  </g>
+  <g class="r2">
+    <text x="16" y="90"><tspan class="red">FAIL</tspan> <tspan class="txt">F-001: location src/AccountController.php:999 exceeds file length (142 lines)</tspan></text>
+  </g>
+  <g class="r3">
+    <text x="16" y="112"><tspan class="red">FAIL</tspan> <tspan class="txt">F-001: cited snippet does not match real file on disk</tspan></text>
+    <text x="16" y="134"><tspan class="muted">exit status 1 — hallucinated finding blocked before report generation.</tspan></text>
+  </g>
+  <g class="r4">
+    <text x="16" y="172"><tspan class="prompt">fx0@audit-box:~/app$</tspan> <tspan class="cmd">python3 audit.py new-finding . --file src/AccountController.php --line 42 --patch fix.diff</tspan></text>
+    <text x="16" y="196"><tspan class="ok">OK</tspan>   <tspan class="txt">Captured lines 39-46 from disk; in-memory patch hunk verified (0 overlaps)</tspan></text>
+  </g>
+  <g class="r5">
+    <text x="16" y="234"><tspan class="prompt">fx0@audit-box:~/app$</tspan> <tspan class="cmd">python3 audit.py finish . --html</tspan></text>
+  </g>
+  <g class="r6">
+    <text x="16" y="262"><tspan class="ok">PASS</tspan> <tspan class="txt">validate --strict: 0 errors (locations, snippets, traces, CWE/OWASP/CVSS v4, redaction)</tspan></text>
+  </g>
+  <g class="r7">
+    <text x="16" y="294"><tspan class="cyan">Wrote:</tspan> <tspan class="prompt">security-audit-report/REPORT.md</tspan></text>
+    <text x="16" y="316"><tspan class="cyan">Wrote:</tspan> <tspan class="prompt">security-audit-report/REPORT.html</tspan> <tspan class="muted">(zero-JS, CSP: default-src 'none')</tspan></text>
+    <text x="16" y="338"><tspan class="cyan">Wrote:</tspan> <tspan class="prompt">security-audit-report/findings.sarif</tspan> <tspan class="muted">(SARIF 2.1.0 for GitHub Code Scanning)</tspan></text>
+  </g>
+  <g class="r8">
+    <text x="16" y="388"><tspan class="prompt">fx0@audit-box:~/app$</tspan> </text>
+    <rect class="cursor" x="184" y="376" width="8" height="15" fill="#ffffff"/>
+  </g>
+</svg>

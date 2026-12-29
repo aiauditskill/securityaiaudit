@@ -1,62 +1,12 @@
 /* ==========================================================================
-   Security AI Audit — GitHub Pages Client Script
-   Progressive enhancement only: site works cleanly without JS.
+   Security AI Audit — Progressive Enhancement Script
    ========================================================================== */
 
-// 1. Conditional Popover API polyfill (only when native support is missing)
 if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
   import("https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js").catch(() => {});
 }
 
-// 2. Two-state Dark/Light Mode Toggle (synced with <meta name="color-scheme">)
-(() => {
-  const meta = document.querySelector('meta[name="color-scheme"]');
-  const toggleBtn = document.getElementById("theme-toggle");
-  if (!meta || !toggleBtn) return;
-
-  const STORAGE_KEY = "color-scheme";
-  const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
-
-  const getStored = () => {
-    try {
-      const val = localStorage.getItem(STORAGE_KEY);
-      return val === "light" || val === "dark" ? val : null;
-    } catch {
-      return null;
-    }
-  };
-
-  const applyScheme = (stored) => {
-    meta.content = stored ?? "light dark";
-  };
-
-  toggleBtn.addEventListener("click", () => {
-    const systemScheme = systemDark.matches ? "dark" : "light";
-    const rendered = getStored() ?? systemScheme;
-    const target = rendered === "dark" ? "light" : "dark";
-
-    let nextStored = target === systemScheme ? null : target;
-    try {
-      if (nextStored) {
-        localStorage.setItem(STORAGE_KEY, nextStored);
-      } else {
-        localStorage.removeItem(STORAGE_KEY);
-      }
-    } catch {
-      // Even if storage is blocked, apply to the current session
-      nextStored = target;
-    }
-    applyScheme(nextStored);
-  });
-
-  window.addEventListener("storage", (e) => {
-    if (e.key === STORAGE_KEY) {
-      applyScheme(getStored());
-    }
-  });
-})();
-
-// 3. Responsive Header Navigation (switches between inline & native popover)
+// Responsive Header Navigation (inline <-> native popover)
 (() => {
   const header = document.querySelector(".site-header");
   const inner = header?.querySelector(".header-inner");
@@ -84,11 +34,7 @@ if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
       header.classList.remove("is-wide");
       menu.setAttribute("popover", "auto");
       if (wasOpen && typeof menu.showPopover === "function") {
-        try {
-          menu.showPopover();
-        } catch {
-          // ignore if already open
-        }
+        try { menu.showPopover(); } catch {}
       }
     }
 
@@ -100,21 +46,16 @@ if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
   ro.observe(menu);
   syncLayout(true);
 
-  // Close mobile popover when an in-page link is clicked
   menu.addEventListener("click", (e) => {
     if (e.target.closest("a") && menu.hasAttribute("popover") && typeof menu.hidePopover === "function") {
-      try {
-        menu.hidePopover();
-      } catch {
-        // ignore
-      }
+      try { menu.hidePopover(); } catch {}
     }
   });
 })();
 
-// 4. Interactive Demo Switcher (real PowerShell simulation GIFs in docs/media/)
+// Animated SSH Console Switcher
 (() => {
-  const tabs = document.querySelectorAll(".demo-tab[data-demo-src]");
+  const tabs = document.querySelectorAll(".console-tab[data-demo-src]");
   const img = document.getElementById("demo-active-img");
   const title = document.getElementById("demo-active-title");
   const desc = document.getElementById("demo-active-desc");
@@ -131,9 +72,9 @@ if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
   });
 })();
 
-// 5. Install Method Switcher
+// Install Method Switcher
 (() => {
-  const tabs = document.querySelectorAll(".demo-tab[data-install-target]");
+  const tabs = document.querySelectorAll(".console-tab[data-install-target]");
   const panels = document.querySelectorAll(".install-panel");
   if (!tabs.length || !panels.length) return;
 
@@ -148,12 +89,12 @@ if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
   });
 })();
 
-// 6. Copy-to-Clipboard buttons
+// Copy-to-Clipboard
 (() => {
   document.addEventListener("click", async (e) => {
     const btn = e.target.closest(".copy-btn");
     if (!btn) return;
-    const block = btn.closest(".code-block");
+    const block = btn.closest(".ssh-box");
     const code = block?.querySelector("pre")?.textContent?.trim();
     if (!code) return;
 
@@ -161,19 +102,15 @@ if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
       await navigator.clipboard.writeText(code);
       const prev = btn.textContent;
       btn.textContent = "Copied";
-      setTimeout(() => {
-        btn.textContent = prev;
-      }, 1600);
+      setTimeout(() => { btn.textContent = prev; }, 1500);
     } catch {
-      btn.textContent = "Copy failed";
-      setTimeout(() => {
-        btn.textContent = "Copy";
-      }, 1600);
+      btn.textContent = "Failed";
+      setTimeout(() => { btn.textContent = "Copy"; }, 1500);
     }
   });
 })();
 
-// 7. Command Reference Live Filter
+// Command Reference Filter (used on Hub page)
 (() => {
   const input = document.getElementById("cmd-search");
   const rows = document.querySelectorAll("#cmd-table tbody tr");
