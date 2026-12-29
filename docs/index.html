@@ -7,16 +7,16 @@
   <title>Security AI Audit — Evidence-First Security Audit Pack for AI Coding Agents</title>
   <meta name="description" content="Open-source local-first security audit pack and Python stdlib CLI for Claude Code, Cursor, Codex, Gemini CLI, GitHub Copilot, and MCP clients. Maps findings to OWASP Top 10:2025, ASVS 5.0, CWE, CVSS v4, checks lockfile CVEs, blocks PolinRider repo trojans, and exports Markdown, zero-JS HTML, and SARIF 2.1.0.">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://recklessfx0.github.io/securityaiaudit/">
+  <link rel="canonical" href="https://aiauditskill.github.io/">
   <meta property="og:title" content="Security AI Audit — Evidence-First Security Audit Pack for AI Coding Agents">
   <meta property="og:description" content="Deterministic Python stdlib security audit CLI + stack-scoped checklists for AI coding agents. Zero dependencies, zero code upload, PolinRider pre-build trojan defense, SARIF 2.1.0.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://recklessfx0.github.io/securityaiaudit/">
-  <meta property="og:image" content="https://recklessfx0.github.io/securityaiaudit/media/owl-banner.png">
+  <meta property="og:url" content="https://aiauditskill.github.io/">
+  <meta property="og:image" content="https://aiauditskill.github.io/media/owl-banner.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Security AI Audit — Evidence-First Security Audit Pack">
   <meta name="twitter:description" content="Local-first Python stdlib security audit toolkit and checklists for AI coding agents. OWASP 2025, ASVS 5.0, SARIF 2.1.0, and pre-build trojan defense.">
-  <meta name="twitter:image" content="https://recklessfx0.github.io/securityaiaudit/media/owl-banner.png">
+  <meta name="twitter:image" content="https://aiauditskill.github.io/media/owl-banner.png">
   <link rel="icon" type="image/png" href="media/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,8 +32,8 @@
         "name": "Security AI Audit",
         "version": "2.7.0",
         "description": "Open-source, local-first evidence-gated security audit pack and Python stdlib toolkit for AI coding agents (Claude Code, Cursor, Codex, Gemini CLI, GitHub Copilot, and MCP clients).",
-        "url": "https://recklessfx0.github.io/securityaiaudit/",
-        "codeRepository": "https://github.com/recklessfx0/securityaiaudit",
+        "url": "https://aiauditskill.github.io/",
+        "codeRepository": "https://github.com/aiauditskill/securityaiaudit",
         "license": "https://opensource.org/licenses/MIT",
         "programmingLanguage": "Python",
         "operatingSystem": "Linux, macOS, Windows",
@@ -105,7 +105,7 @@
           <li><a href="#doctor-modules">04. Doctor</a></li>
           <li><a href="#install">Install</a></li>
           <li><a href="hub.html">Hub</a></li>
-          <li><a href="https://github.com/recklessfx0/securityaiaudit" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a></li>
+          <li><a href="https://github.com/aiauditskill/securityaiaudit" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a></li>
         </ul>
       </nav>
     </div>
@@ -124,7 +124,7 @@
             <div class="hero-actions">
               <a class="btn btn-primary" href="#install">Install Pack</a>
               <a class="btn" href="hub.html">Open Documentation Hub</a>
-              <a class="btn" href="https://github.com/recklessfx0/securityaiaudit" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+              <a class="btn" href="https://github.com/aiauditskill/securityaiaudit" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
             </div>
 
             <div class="ssh-box" aria-label="SSH pipeline overview">
@@ -434,7 +434,7 @@ python3 security-audit/tooling/audit.py modules .</code></pre>
               <span>bash — add --global for ~/.claude/</span>
               <button class="copy-btn" type="button">Copy</button>
             </div>
-            <pre><code>git clone https://github.com/recklessfx0/securityaiaudit.git
+            <pre><code>git clone https://github.com/aiauditskill/securityaiaudit.git
 cd securityaiaudit
 ./INSTALL.sh /path/to/your/project</code></pre>
           </div>
@@ -446,7 +446,7 @@ cd securityaiaudit
               <span>powershell — add -Global for user-wide install</span>
               <button class="copy-btn" type="button">Copy</button>
             </div>
-            <pre><code>git clone https://github.com/recklessfx0/securityaiaudit.git
+            <pre><code>git clone https://github.com/aiauditskill/securityaiaudit.git
 cd securityaiaudit
 .\INSTALL.ps1 C:\path\to\your\project</code></pre>
           </div>
@@ -458,7 +458,7 @@ cd securityaiaudit
               <span>skills CLI — Claude Code, Codex, Cursor, Gemini CLI</span>
               <button class="copy-btn" type="button">Copy</button>
             </div>
-            <pre><code>npx skills add recklessfx0/securityaiaudit</code></pre>
+            <pre><code>npx skills add aiauditskill/securityaiaudit</code></pre>
           </div>
         </div>
 
@@ -469,7 +469,7 @@ cd securityaiaudit
               <button class="copy-btn" type="button">Copy</button>
             </div>
             <pre><code>- name: Run Security AI Audit
-  uses: recklessfx0/securityaiaudit@v2.7.0
+  uses: aiauditskill/securityaiaudit@v2.7.0
   with:
     path: .</code></pre>
           </div>
@@ -517,7 +517,7 @@ cd securityaiaudit
 
         <div class="notice-box" role="note">
           <strong>Authorisation notice:</strong> Only audit systems you own or are explicitly authorised to test. This toolkit is an AI-assisted review aid, not a penetration test or legal compliance certification.
-          <a href="https://github.com/recklessfx0/securityaiaudit/blob/main/DISCLAIMER.md" target="_blank" rel="noopener noreferrer">DISCLAIMER.md</a>
+          <a href="https://github.com/aiauditskill/securityaiaudit/blob/main/DISCLAIMER.md" target="_blank" rel="noopener noreferrer">DISCLAIMER.md</a>
         </div>
       </div>
     </section>
@@ -528,10 +528,10 @@ cd securityaiaudit
       <div>securityaiaudit · MIT License &copy; 2026 recklessfx0</div>
       <ul class="footer-links">
         <li><a href="hub.html">Documentation Hub</a></li>
-        <li><a href="https://github.com/recklessfx0/securityaiaudit" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-        <li><a href="https://github.com/recklessfx0/securityaiaudit/blob/main/security-audit/SKILL.md" target="_blank" rel="noopener noreferrer">SKILL.md</a></li>
-        <li><a href="https://github.com/recklessfx0/securityaiaudit/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md</a></li>
-        <li><a href="https://github.com/recklessfx0/securityaiaudit/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">CONTRIBUTING.md</a></li>
+        <li><a href="https://github.com/aiauditskill/securityaiaudit" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/aiauditskill/securityaiaudit/blob/main/security-audit/SKILL.md" target="_blank" rel="noopener noreferrer">SKILL.md</a></li>
+        <li><a href="https://github.com/aiauditskill/securityaiaudit/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md</a></li>
+        <li><a href="https://github.com/aiauditskill/securityaiaudit/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">CONTRIBUTING.md</a></li>
       </ul>
     </div>
   </footer>
