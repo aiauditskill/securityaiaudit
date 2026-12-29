@@ -11,8 +11,10 @@
   --bg-hover: #111111;
   --text: #ffffff;
   --text-muted: #a3a3a3;
-  --line: #ffffff;
-  --line-dim: rgba(255, 255, 255, 0.28);
+  --line: rgba(255, 255, 255, 0.24);
+  --line-dim: rgba(255, 255, 255, 0.13);
+  --line-control: rgba(255, 255, 255, 0.55);
+  --hairline: 1px;
 
   --accent: #38bdf8;
   --ember: #f97316;
@@ -23,6 +25,12 @@
 
   --container-max: 1180px;
   --header-height: 4rem;
+}
+
+@media (min-resolution: 2dppx) {
+  :root {
+    --hairline: 0.5px;
+  }
 }
 
 *,
@@ -132,7 +140,7 @@ pre {
   inset-block-start: 0;
   z-index: 50;
   background: var(--bg);
-  border-block-end: 1px solid var(--line);
+  border-block-end: var(--hairline) solid var(--line);
 }
 
 .header-inner {
@@ -286,7 +294,7 @@ pre {
   font-weight: 600;
   font-size: 0.86rem;
   text-decoration: none;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-control);
   background: var(--bg);
   color: var(--text);
   cursor: pointer;
@@ -314,13 +322,13 @@ pre {
 
 .hero {
   padding-block: clamp(2.75rem, 6vw, 5rem) clamp(2.5rem, 5vw, 4rem);
-  border-block-end: 1px solid var(--line);
+  border-block-end: var(--hairline) solid var(--line);
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: clamp(2rem, 4vw, 3.5rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: clamp(1.5rem, 3.5vw, 3rem);
   align-items: center;
 }
 
@@ -367,7 +375,7 @@ pre {
 
 .hero-owl img {
   inline-size: 100%;
-  max-inline-size: 500px;
+  max-inline-size: 700px;
   border: 0;
   background: transparent;
 }
@@ -446,7 +454,7 @@ pre {
 
 .section {
   padding-block: clamp(2.75rem, 5.5vw, 4.5rem);
-  border-block-end: 1px solid var(--line);
+  border-block-end: var(--hairline) solid var(--line);
 }
 
 .section-head {
